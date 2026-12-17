@@ -66,7 +66,7 @@ export function toAbc(parsed, song, { fingers = true, baton = false } = {}) {
 
 // Draws the tune into `container` and returns controls for highlighting.
 export function renderSheet(container, parsed, song, { fingers = true, style = 'band', onNoteClick } = {}) {
-  container.innerHTML = '';
+  container.replaceChildren();
   if (!window.ABCJS) {
     container.innerHTML = '<p class="card">⚠️ The sheet music library didn\'t load. Use the letters view instead.</p>';
     return null;

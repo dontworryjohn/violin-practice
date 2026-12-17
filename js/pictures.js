@@ -117,7 +117,7 @@ export async function loadPdfJs() {
 // Shows `sheet` (from getPicture) in `container`, one page under another, as wide as the
 // container times `zoom`. Returns { pages, redraw(zoom), destroy() }.
 export async function showPicture(container, sheet) {
-  container.innerHTML = '';
+  container.replaceChildren();
   let url = null;
   let pdf = null;
   let zoom = 1;
@@ -180,7 +180,7 @@ export async function showPicture(container, sheet) {
       pages.forEach((p) => p.task?.cancel());
       pdf?.destroy();
       if (url) URL.revokeObjectURL(url);
-      container.innerHTML = '';
+      container.replaceChildren();
     },
   };
 }
