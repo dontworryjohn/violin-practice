@@ -100,7 +100,7 @@ $$('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.ta
 /* ---------------- Notation ---------------- */
 
 function renderNotation(container, parsed) {
-  container.innerHTML = '';
+  container.replaceChildren();
   const noteEls = [];
   const barEls = [];
   parsed.bars.forEach((bar, b) => {
@@ -744,7 +744,7 @@ function updatePreview() {
   const msg = $('#formMsg');
   if (!s.notes) {
     $('#preview').innerHTML = '<p class="muted">Type some notes and they will appear here.</p>';
-    msg.innerHTML = '';
+    msg.replaceChildren();
     previewParsed = null;
     return;
   }
@@ -991,7 +991,7 @@ function closePicture(showList = true) {
     setMetroRunning(false);
   }
   $('#pictureView').hidden = true;
-  $('#pictureBox').innerHTML = '';
+  $('#pictureBox').replaceChildren();
   if (showList) {
     $('#songListView').hidden = false;
     renderSongList();

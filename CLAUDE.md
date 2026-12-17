@@ -41,3 +41,12 @@ Open http://localhost:8000. Opening `index.html` directly from disk won't load `
 - Songs use the letter/finger format documented in the README (`A0 E1:2 | ...`), in first position.
 - Third-party assets need a licence that allows reuse, and a credit (see `sounds/violin/CREDITS.md`).
 - Pull request descriptions follow `.github/pull_request_template.md`: what changed, how to test it, and what was tested.
+
+## Modern Web Guidance skill
+`.claude/skills/modern-web-guidance` (Google Chrome's skill, pinned in `skills-lock.json`) gives current
+HTML/CSS/JS practice for web UI work. This file wins where they differ:
+- iPad Safari (WebKit) is the main device. Use a feature only if Safari supports it, or keep a working
+  fallback; check the guide's browser-support notes and test in WebKit (`BROWSER=webkit`).
+- Keep plain HTML/CSS/JS with no build step, and add no new library just because a guide suggests one.
+- Modernise code that a task already touches; don't rewrite working code only to match a guide.
+- Update it with `npx skills update` (or `npx modern-web-guidance@latest install`), not by hand.
